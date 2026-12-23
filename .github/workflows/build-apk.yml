@@ -10,6 +10,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Auto-Fix Nested File Paths
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for item in .github/workflows/*; do
+            base="$(basename "$item")"
+            if [[ "$base" != *.yml && "$base" != *.yaml ]]; then
+              mv "$item" ./
+            fi
+          done
+          find . -maxdepth 4 -not -path '*/.git/*'
+
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
